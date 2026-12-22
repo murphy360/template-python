@@ -36,6 +36,9 @@ docker run --rm my-service:test                          # runs pytest -q
 docker run --rm -v "$PWD:/src" -w /src my-service:test pytest -q   # the same, on your working tree
 ```
 
+The image pins its base by tag and digest (Dependabot moves both) and runs as the non-root user `app`. Keep
+both when you change the `Dockerfile`.
+
 The code rules, as CI runs them, are a pre-commit hook. Nothing else is installed: the hook brings its own ruff, the
 one `pyproject.toml` pins.
 
